@@ -1,13 +1,11 @@
 var gulp = require('gulp');
 var del = require('del');
 
-gulp.task('clean-images', function (done) {
-  del(['./web/public/images/**/*']).then(function () {
-    done();
-  });
+gulp.task('clean-images', function () {
+  return del(['./web/public/images/**/*']);
 });
 
-gulp.task('copy-images', ['clean-images'], function () {
+gulp.task('copy-images', gulp.series('clean-images', function copyImagesTask() {
   return gulp.src('./frontend/images/**/*')
          .pipe(gulp.dest('./web/public/images'));
-});
+}));
