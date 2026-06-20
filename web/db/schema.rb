@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20181211202118) do
+ActiveRecord::Schema.define(version: 20181212000000) do
 
   create_table "amplification_curves", force: :cascade do |t|
     t.integer "experiment_id", limit: 4
